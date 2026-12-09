@@ -19,8 +19,10 @@ repository = "https://github.com/stoatworks-labs/kestrel"
 
 # wgpu is pinned to whatever `egui-wgpu` depends on, never left to float. Two
 # wgpu versions in one tree compile fine and then refuse to share a `Device`,
-# because `wgpu::Device` from 29 and from 30 are different types — the error
-# reads like a lifetime bug. egui-wgpu 0.35 wants wgpu 29. If you bump egui,
+# because `wgpu::Device` from 30 and from 31 are different types — the error
+# reads like a lifetime bug. egui-wgpu 0.38 (which eframe 0.38 uses) wants wgpu
+# 30. Dependabot offered wgpu 31 alongside egui 0.38 in December 2026 and the
+# tree got both; take wgpu 31 only when egui-wgpu asks for it. If you bump egui,
 # re-check with:
 #     cargo tree | grep -oE '(^|[^-])wgpu v[0-9.]+'
 # and make sure exactly one version comes back. (A bare `grep wgpu` also matches
@@ -29,7 +31,7 @@ repository = "https://github.com/stoatworks-labs/kestrel"
 egui = "0.38.0"
 egui-wgpu = "0.36.0"
 egui-winit = "0.36.0"
-wgpu = "31"
+wgpu = "30"
 winit = "0.30.13"
 
 serde = { version = "1", features = ["derive"] }
