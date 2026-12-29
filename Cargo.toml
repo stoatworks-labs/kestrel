@@ -31,7 +31,7 @@ repository = "https://github.com/stoatworks-labs/kestrel"
 egui = "0.38.0"
 egui-wgpu = "0.36.0"
 egui-winit = "0.36.0"
-wgpu = "30"
+wgpu = "31"
 winit = "0.30.13"
 
 serde = { version = "1", features = ["derive"] }
